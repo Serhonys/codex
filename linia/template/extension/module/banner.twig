@@ -1,0 +1,13 @@
+<section class="slider" id="banner{{ module }}">
+  <div class="slider-track">
+    {% for banner in banners %}
+    <div class="slider-slide">{% if banner.link %}<a href="{{ banner.link }}">{% endif %}<img src="{{ banner.image }}" alt="{{ banner.title }}">{% if banner.link %}</a>{% endif %}</div>
+    {% endfor %}
+  </div>
+  {% if banners|length > 1 %}
+  <div class="slider-nav">
+    <button type="button" class="btn btn-line" data-slide="prev" aria-controls="banner{{ module }}">‹</button>
+    <button type="button" class="btn btn-line" data-slide="next" aria-controls="banner{{ module }}">›</button>
+  </div>
+  {% endif %}
+</section>

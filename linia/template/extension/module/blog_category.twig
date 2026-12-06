@@ -1,0 +1,10 @@
+<nav class="module">
+{% for category in categories %}
+<a href="{{ category.href }}"{% if category.blog_category_id == blog_category_id %} aria-current="page"{% endif %}>{{ category.name }}</a>
+{% if category.children and category.blog_category_id == blog_category_id %}
+{% for child in category.children %}
+<a href="{{ child.href }}"{% if child.blog_category_id == child_id %} aria-current="page"{% endif %}>&nbsp;&nbsp;{{ child.name }}</a>
+{% endfor %}
+{% endif %}
+{% endfor %}
+</nav>

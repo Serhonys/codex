@@ -1,0 +1,19 @@
+{% if products %}<section class="module"><h2 class="module-title">{{ heading_title }}</h2>
+<ul class="products">{% for product in products %}<li class="card">
+  <a class="card-media" href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}"></a>
+  <div class="card-body">
+    <h2><a href="{{ product.href }}">{{ product.name }}</a></h2>
+    {% if product.description %}<p>{{ product.description }}</p>{% endif %}
+    {% if product.rating %}<p class="stars">{% for i in 1..5 %}{% if product.rating < i %}☆{% else %}★{% endif %}{% endfor %}</p>{% endif %}
+    {% if product.price %}
+    <p class="price">{% if not product.special %}{{ product.price }}{% else %}<s>{{ product.price }}</s> <span class="price-new">{{ product.special }}</span>{% endif %}
+    {% if product.tax %}<span class="help"> {{ text_tax }} {{ product.tax }}</span>{% endif %}</p>
+    {% endif %}
+    <div class="card-actions">
+      <button type="button" class="btn btn-buy" onclick="cart.add('{{ product.product_id }}'{% if product.minimum %}, '{{ product.minimum }}'{% endif %});">{{ button_cart }}</button>
+      <button type="button" class="btn" onclick="wishlist.add('{{ product.product_id }}');">{{ button_wishlist }}</button>
+      <button type="button" class="btn" onclick="compare.add('{{ product.product_id }}');">{{ button_compare }}</button>
+    </div>
+  </div>
+</li>
+{% endfor %}</ul></section>{% endif %}

@@ -1,0 +1,58 @@
+<div class="pay">
+{{ header }}
+<div>
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% if success %}
+  <div> {{ success }}</div>
+  {% endif %}
+  {% if error %}
+  <div> {{ error }}</div>
+  {% endif %}
+  <div>{{ column_left }}
+    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+        <h2>{{ heading_title }}</h2>
+
+        {% if not cards %}
+            <div> {{ text_no_cards }}</div>
+        {% else %}
+            <table class="data">
+                {% for card in cards %}
+                    <tr>
+                        <td>
+                            {{ card.text }}
+                        </td>
+                        <td>
+                            <a href="{{ card.delete }}" class="remove_card btn btn-buy">{{ text_delete }}</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+
+        <div>
+            <a href="{{ back }}" class="btn btn-buy">{{ text_back }}</a>
+        </div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+
+{{ footer }}
+</div>
+<script type="text/javascript">
+$(document).ready(function() {
+    $('.remove_card').click(function(e) {
+        return confirm('{{ text_warning_card }}');
+    });
+});
+</script>

@@ -1,0 +1,11 @@
+{% if articles %}<section class="module"><h2 class="module-title">{{ heading_title }}</h2>
+<ul class="products">{% for article in articles %}<li class="card">
+  <a class="card-media" href="{{ article.href }}">{% if article.thumb %}<img src="{{ article.thumb }}" alt="{{ article.name }}">{% endif %}</a>
+  <div class="card-body">
+    <h3><a href="{{ article.href }}">{{ article.name }}</a></h3>
+    <p>{{ article.description }}</p>
+    <p class="help">{{ article.date_added }} {% if article.viewed %}· {{ text_views }} {{ article.viewed }}{% endif %}</p>
+    <p class="card-actions"><a class="btn" href="{{ article.href }}">{{ button_more }}</a></p>
+  </div>
+</li>
+{% endfor %}</ul></section>{% endif %}

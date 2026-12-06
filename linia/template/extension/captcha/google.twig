@@ -1,0 +1,10 @@
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<fieldset>
+  <legend>{{ text_captcha }}</legend>
+  {% if route|slice(0, 9) == 'checkout/' %}
+  <div id="input-payment-captcha" class="g-recaptcha" data-sitekey="{{ site_key }}"></div>
+  {% else %}
+  <div class="g-recaptcha" data-sitekey="{{ site_key }}"></div>
+  {% endif %}
+  {% if error_captcha %}<p class="note-error">{{ error_captcha }}</p>{% endif %}
+</fieldset>

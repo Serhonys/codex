@@ -1,0 +1,53 @@
+{{ header }}
+<main id="checkout-checkout" class="page" data-logged="{% if logged %}1{% else %}0{% endif %}" data-shipping="{% if shipping_required %}1{% else %}0{% endif %}" data-title-account="{{ text_checkout_account }}" data-title-payment="{{ text_checkout_payment_address }}">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+{% if error_warning %}
+<div class="alert alert-error" role="alert">{{ error_warning }}<button type="button" class="alert-close" data-dismiss="alert">×</button></div>
+{% endif %}
+
+<h1>{{ heading_title }}</h1>
+<div class="steps">
+  {% if not logged %}
+  <section class="step" id="collapse-checkout-option">
+    <h2 class="step-title">{{ text_checkout_option }}</h2>
+    <div class="step-body"></div>
+  </section>
+  {% endif %}
+  <section class="step" id="collapse-payment-address">
+    <h2 class="step-title">{% if not logged and account != 'guest' %}{{ text_checkout_account }}{% else %}{{ text_checkout_payment_address }}{% endif %}</h2>
+    <div class="step-body"></div>
+  </section>
+  {% if shipping_required %}
+  <section class="step" id="collapse-shipping-address">
+    <h2 class="step-title">{{ text_checkout_shipping_address }}</h2>
+    <div class="step-body"></div>
+  </section>
+  <section class="step" id="collapse-shipping-method">
+    <h2 class="step-title">{{ text_checkout_shipping_method }}</h2>
+    <div class="step-body"></div>
+  </section>
+  {% endif %}
+  <section class="step" id="collapse-payment-method">
+    <h2 class="step-title">{{ text_checkout_payment_method }}</h2>
+    <div class="step-body"></div>
+  </section>
+  <section class="step" id="collapse-checkout-confirm">
+    <h2 class="step-title">{{ text_checkout_confirm }}</h2>
+    <div class="step-body"></div>
+  </section>
+</div>
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

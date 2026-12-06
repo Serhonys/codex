@@ -1,0 +1,39 @@
+<div id="cart" class="cart">
+  <button type="button" id="cart-toggle" class="tool" aria-expanded="false" aria-controls="cart-panel" data-loading-text="{{ text_loading }}">
+    <span id="cart-total">{{ text_items }}</span>
+  </button>
+  <div id="cart-panel" class="cart-panel">
+    {% if products or vouchers %}
+      {% for product in products %}
+      <div class="cart-row">
+        <a href="{{ product.href }}">{% if product.thumb %}<img src="{{ product.thumb }}" alt="">{% endif %}</a>
+        <div><a href="{{ product.href }}">{{ product.name }}</a>
+          {% for option in product.option %}<br><small>{{ option.name }}: {{ option.value }}</small>{% endfor %}
+          {% if product.recurring %}<br><small>{{ text_recurring }} {{ product.recurring }}</small>{% endif %}
+        </div>
+        <span>× {{ product.quantity }}</span>
+        <span>{{ product.total }}</span>
+        <button type="button" class="btn btn-remove" onclick="cart.remove('{{ product.cart_id }}');">{{ button_remove }}</button>
+      </div>
+      {% endfor %}
+      {% for voucher in vouchers %}
+      <div class="cart-row">
+        <span></span>
+        <div>{{ voucher.description }}</div>
+        <span>× 1</span>
+        <span>{{ voucher.amount }}</span>
+        <button type="button" class="btn btn-remove" onclick="voucher.remove('{{ voucher.key }}');">{{ button_remove }}</button>
+      </div>
+      {% endfor %}
+      <table class="cart-totals">
+        {% for total in totals %}<tr><td>{{ total.title }}</td><td>{{ total.text }}</td></tr>{% endfor %}
+      </table>
+      <div class="cart-actions">
+        <a class="btn" href="{{ cart }}">{{ text_cart }}</a>
+        <a class="btn btn-buy" href="{{ checkout }}">{{ text_checkout }}</a>
+      </div>
+    {% else %}
+      <p>{{ text_empty }}</p>
+    {% endif %}
+  </div>
+</div>

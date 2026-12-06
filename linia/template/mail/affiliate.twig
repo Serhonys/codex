@@ -1,0 +1,4 @@
+<p>{{ text_welcome }}</p>
+{% if not approval %}<p>{{ text_login }}</p><p>{{ login }}</p><p>{{ text_service }}</p>
+{% else %}<p>{{ text_approval }}</p><p>{{ login }}</p>{% endif %}
+<p>{{ text_thanks }}<br>{{ store }}</p>

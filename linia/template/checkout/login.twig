@@ -1,0 +1,20 @@
+<div class="split">
+  <section>
+    <h2>{{ text_new_customer }}</h2>
+    <p>{{ text_checkout }}</p>
+    <label class="choice"><input type="radio" name="account" value="register"{% if account != 'guest' %} checked{% endif %}>{{ text_register }}</label>
+    {% if checkout_guest %}
+    <label class="choice"><input type="radio" name="account" value="guest"{% if account == 'guest' %} checked{% endif %}>{{ text_guest }}</label>
+    {% endif %}
+    <p>{{ text_register_account }}</p>
+    <button type="button" id="button-account" class="btn btn-buy" data-loading-text="{{ text_loading }}">{{ button_continue }}</button>
+  </section>
+  <section>
+    <h2>{{ text_returning_customer }}</h2>
+    <p>{{ text_i_am_returning_customer }}</p>
+    <label class="field"><span>{{ entry_email }}</span><input id="input-email" type="email" name="email" autocomplete="username"></label>
+    <label class="field"><span>{{ entry_password }}</span><input id="input-password" type="password" name="password" autocomplete="current-password"></label>
+    <p><a href="{{ forgotten }}">{{ text_forgotten }}</a></p>
+    <button type="button" id="button-login" class="btn btn-buy" data-loading-text="{{ text_loading }}">{{ button_login }}</button>
+  </section>
+</div>

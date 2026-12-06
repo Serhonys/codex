@@ -1,0 +1,13 @@
+{% if languages|length > 1 %}
+<form id="form-language" class="switchers" action="{{ action }}" method="post">
+  <label>{{ text_language }}
+    <select name="code" aria-label="{{ text_language }}">
+      {% for language in languages %}
+      <option value="{{ language.code }}"{% if language.code == code %} selected{% endif %}>{{ language.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <input type="hidden" name="redirect" value="{{ redirect }}">
+  <button class="btn" type="submit">{{ text_language }}</button>
+</form>
+{% endif %}

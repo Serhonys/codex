@@ -1,0 +1,116 @@
+{{ header }}
+<main id="account-address" class="page">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+
+<h1>{{ heading_title }}</h1>
+<form class="form" action="{{ action }}" method="post" enctype="multipart/form-data">
+  <fieldset id="address">
+    <label class="field is-required"><span>{{ entry_firstname }}</span><input id="input-firstname" name="firstname" value="{{ firstname }}" required>{% if error_firstname %}<span class="note-error">{{ error_firstname }}</span>{% endif %}</label>
+<label class="field is-required"><span>{{ entry_lastname }}</span><input id="input-lastname" name="lastname" value="{{ lastname }}" required>{% if error_lastname %}<span class="note-error">{{ error_lastname }}</span>{% endif %}</label>
+<label class="field"><span>{{ entry_company }}</span><input id="input-company" name="company" value="{{ company }}">{% if error_company %}<span class="note-error">{{ error_company }}</span>{% endif %}</label>
+<label class="field is-required"><span>{{ entry_address_1 }}</span><input id="input-address-1" name="address_1" value="{{ address_1 }}" required>{% if error_address_1 %}<span class="note-error">{{ error_address_1 }}</span>{% endif %}</label>
+<label class="field"><span>{{ entry_address_2 }}</span><input id="input-address-2" name="address_2" value="{{ address_2 }}"></label>
+<label class="field is-required"><span>{{ entry_city }}</span><input id="input-city" name="city" value="{{ city }}" required>{% if error_city %}<span class="note-error">{{ error_city }}</span>{% endif %}</label>
+<label class="field" id="field-postcode"><span>{{ entry_postcode }}</span><input id="input-postcode" name="postcode" value="{{ postcode }}">{% if error_postcode %}<span class="note-error">{{ error_postcode }}</span>{% endif %}</label>
+<label class="field is-required"><span>{{ entry_country }}</span><select name="country_id" id="input-country" class="control"><option value="">{{ text_select }}</option>{% for country in countries %}<option value="{{ country.country_id }}"{% if country.country_id == country_id %} selected{% endif %}>{{ country.name }}</option>{% endfor %}</select>{% if error_country %}<span class="note-error">{{ error_country }}</span>{% endif %}</label>
+<label class="field is-required"><span>{{ entry_zone }}</span><select name="zone_id" id="input-zone" class="control"></select>{% if error_zone %}<span class="note-error">{{ error_zone }}</span>{% endif %}</label>
+<script>liniaZones({country:'#input-country',zone:'#input-zone',postcode:'#input-postcode',url:'index.php?route=account/account/country&country_id=',selectText:'{{ text_select }}',noneText:'{{ text_none }}',zoneId:'{{ zone_id }}'});</script>
+{% for custom_field in custom_fields %}
+
+{% if custom_field.type == 'select' %}
+<div id="custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <select name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-custom-field{{ custom_field.custom_field_id }}" class="control">
+    <option value="">{{ text_select }}</option>
+    {% for custom_field_value in custom_field.custom_field_value %}
+    {% if address_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == address_custom_field[custom_field.custom_field_id] %}
+    <option value="{{ custom_field_value.custom_field_value_id }}" selected>{{ custom_field_value.name }}</option>
+    {% else %}
+    <option value="{{ custom_field_value.custom_field_value_id }}">{{ custom_field_value.name }}</option>
+    {% endif %}
+    {% endfor %}
+  </select>
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'radio' %}
+<div id="custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  {% for custom_field_value in custom_field.custom_field_value %}
+  <label class="choice">{% if address_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == address_custom_field[custom_field.custom_field_id] %}
+    <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" checked>
+    {% else %}
+    <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}">
+    {% endif %}
+    {{ custom_field_value.name }}</label>
+  {% endfor %}
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'checkbox' %}
+<div id="custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  {% for custom_field_value in custom_field.custom_field_value %}
+  <label class="choice">{% if address_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id in address_custom_field[custom_field.custom_field_id] %}
+    <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" checked>
+    {% else %}
+    <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}">
+    {% endif %}
+    {{ custom_field_value.name }}</label>
+  {% endfor %}
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'text' %}
+<label id="custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <input type="text" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if address_custom_field[custom_field.custom_field_id] %}{{ address_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" id="input-custom-field{{ custom_field.custom_field_id }}" class="control">
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</label>
+{% endif %}
+{% if custom_field.type == 'textarea' %}
+<label id="custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <textarea name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-custom-field{{ custom_field.custom_field_id }}" class="control">{% if address_custom_field[custom_field.custom_field_id] %}{{ address_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}</textarea>
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</label>
+{% endif %}
+{% if custom_field.type == 'file' %}
+<div id="custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <button type="button" class="btn" id="button-custom-field{{ custom_field.custom_field_id }}" data-loading-text="{{ text_loading }}">{{ button_upload }}</button>
+  <input type="hidden" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ address_custom_field[custom_field.custom_field_id]['code'] }}" id="input-custom-field{{ custom_field.custom_field_id }}">
+  <span class="help">{{ address_custom_field[custom_field.custom_field_id]['name'] }}</span>{% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'date' or custom_field.type == 'time' or custom_field.type == 'datetime' %}
+<label id="custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <input type="text" class="control {{ custom_field.type }}" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-custom-field{{ custom_field.custom_field_id }}" value="{% if address_custom_field[custom_field.custom_field_id] %}{{ address_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{% if custom_field.type == 'date' %}YYYY-MM-DD{% elseif custom_field.type == 'time' %}HH:mm{% else %}YYYY-MM-DD HH:mm{% endif %}">
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</label>
+{% endif %}
+{% endfor %}
+
+    <label class="choice"><input type="radio" name="default" value="1"{% if default %} checked{% endif %}>{{ text_yes }} {{ entry_default }}</label>
+    <label class="choice"><input type="radio" name="default" value="0"{% if not default %} checked{% endif %}>{{ text_no }}</label>
+  </fieldset>
+  <p class="actions"><a class="btn" href="{{ back }}">{{ button_back }}</a><button class="btn btn-buy" type="submit">{{ button_continue }}</button></p>
+
+</form>
+<script>liniaSortFields('#address');</script>
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

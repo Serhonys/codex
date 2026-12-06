@@ -1,0 +1,200 @@
+<form class="form" id="guest-form">
+  <fieldset id="account">
+    <legend>{{ text_your_details }}</legend>
+    {% if customer_groups %}
+<div class="field"{% if customer_groups|length < 2 %} hidden{% endif %}>
+  <span>{{ entry_customer_group }}</span>
+  {% for customer_group in customer_groups %}
+  <label class="choice">
+    <input type="radio" name="customer_group_id" value="{{ customer_group.customer_group_id }}"{% if customer_group.customer_group_id == customer_group_id %} checked{% endif %}>
+    {{ customer_group.name }}
+  </label>
+  {% endfor %}
+</div>
+{% endif %}
+<label class="field is-required"><span>{{ entry_firstname }}</span><input id="input-payment-firstname" name="firstname" value="{{ firstname }}" required>{% if error_firstname %}<span class="note-error">{{ error_firstname }}</span>{% endif %}</label>
+<label class="field is-required"><span>{{ entry_lastname }}</span><input id="input-payment-lastname" name="lastname" value="{{ lastname }}" required>{% if error_lastname %}<span class="note-error">{{ error_lastname }}</span>{% endif %}</label>
+
+    <label class="field is-required"><span>{{ entry_email }}</span><input id="input-payment-email" type="email" name="email" value="{{ email }}"></label>
+    <label class="field is-required"><span>{{ entry_telephone }}</span><input id="input-payment-telephone" name="telephone" value="{{ telephone }}"></label>
+    {% for custom_field in custom_fields %}
+{% if custom_field.location == 'account' %}
+
+{% if custom_field.type == 'select' %}
+<div id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <select name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-payment-custom-field{{ custom_field.custom_field_id }}" class="control">
+    <option value="">{{ text_select }}</option>
+    {% for custom_field_value in custom_field.custom_field_value %}
+    {% if guest_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == guest_custom_field[custom_field.custom_field_id] %}
+    <option value="{{ custom_field_value.custom_field_value_id }}" selected>{{ custom_field_value.name }}</option>
+    {% else %}
+    <option value="{{ custom_field_value.custom_field_value_id }}">{{ custom_field_value.name }}</option>
+    {% endif %}
+    {% endfor %}
+  </select>
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'radio' %}
+<div id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  {% for custom_field_value in custom_field.custom_field_value %}
+  <label class="choice">{% if guest_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == guest_custom_field[custom_field.custom_field_id] %}
+    <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" checked>
+    {% else %}
+    <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}">
+    {% endif %}
+    {{ custom_field_value.name }}</label>
+  {% endfor %}
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'checkbox' %}
+<div id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  {% for custom_field_value in custom_field.custom_field_value %}
+  <label class="choice">{% if guest_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id in guest_custom_field[custom_field.custom_field_id] %}
+    <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" checked>
+    {% else %}
+    <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}">
+    {% endif %}
+    {{ custom_field_value.name }}</label>
+  {% endfor %}
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'text' %}
+<label id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <input type="text" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if guest_custom_field[custom_field.custom_field_id] %}{{ guest_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" id="input-payment-custom-field{{ custom_field.custom_field_id }}" class="control">
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</label>
+{% endif %}
+{% if custom_field.type == 'textarea' %}
+<label id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <textarea name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-payment-custom-field{{ custom_field.custom_field_id }}" class="control">{% if guest_custom_field[custom_field.custom_field_id] %}{{ guest_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}</textarea>
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</label>
+{% endif %}
+{% if custom_field.type == 'file' %}
+<div id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <button type="button" class="btn" id="button-payment-custom-field{{ custom_field.custom_field_id }}" data-loading-text="{{ text_loading }}">{{ button_upload }}</button>
+  <input type="hidden" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if guest_custom_field[custom_field.custom_field_id] %}{{ guest_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" id="input-payment-custom-field{{ custom_field.custom_field_id }}">
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'date' or custom_field.type == 'time' or custom_field.type == 'datetime' %}
+<label id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <input type="text" class="control {{ custom_field.type }}" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-payment-custom-field{{ custom_field.custom_field_id }}" value="{% if guest_custom_field[custom_field.custom_field_id] %}{{ guest_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{% if custom_field.type == 'date' %}YYYY-MM-DD{% elseif custom_field.type == 'time' %}HH:mm{% else %}YYYY-MM-DD HH:mm{% endif %}">
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</label>
+{% endif %}
+{% endif %}
+{% endfor %}
+
+  </fieldset>
+  <fieldset id="address">
+    <legend>{{ text_your_address }}</legend>
+    <label class="field"><span>{{ entry_company }}</span><input id="input-payment-company" name="company" value="{{ company }}">{% if error_company %}<span class="note-error">{{ error_company }}</span>{% endif %}</label>
+<label class="field is-required"><span>{{ entry_address_1 }}</span><input id="input-payment-address-1" name="address_1" value="{{ address_1 }}" required>{% if error_address_1 %}<span class="note-error">{{ error_address_1 }}</span>{% endif %}</label>
+<label class="field"><span>{{ entry_address_2 }}</span><input id="input-payment-address-2" name="address_2" value="{{ address_2 }}"></label>
+<label class="field is-required"><span>{{ entry_city }}</span><input id="input-payment-city" name="city" value="{{ city }}" required>{% if error_city %}<span class="note-error">{{ error_city }}</span>{% endif %}</label>
+<label class="field" id="field-payment-postcode"><span>{{ entry_postcode }}</span><input id="input-payment-postcode" name="postcode" value="{{ postcode }}">{% if error_postcode %}<span class="note-error">{{ error_postcode }}</span>{% endif %}</label>
+<label class="field is-required"><span>{{ entry_country }}</span><select name="country_id" id="input-payment-country" class="control"><option value="">{{ text_select }}</option>{% for country in countries %}<option value="{{ country.country_id }}"{% if country.country_id == country_id %} selected{% endif %}>{{ country.name }}</option>{% endfor %}</select>{% if error_country %}<span class="note-error">{{ error_country }}</span>{% endif %}</label>
+<label class="field is-required"><span>{{ entry_zone }}</span><select name="zone_id" id="input-payment-zone" class="control"></select>{% if error_zone %}<span class="note-error">{{ error_zone }}</span>{% endif %}</label>
+<script>liniaZones({country:'#input-payment-country',zone:'#input-payment-zone',postcode:'#input-payment-postcode',url:'index.php?route=checkout/checkout/country&country_id=',selectText:'{{ text_select }}',noneText:'{{ text_none }}',zoneId:'{{ zone_id }}'});</script>
+{% for custom_field in custom_fields %}
+{% if custom_field.location == 'address' %}
+
+{% if custom_field.type == 'select' %}
+<div id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <select name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-payment-custom-field{{ custom_field.custom_field_id }}" class="control">
+    <option value="">{{ text_select }}</option>
+    {% for custom_field_value in custom_field.custom_field_value %}
+    {% if guest_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == guest_custom_field[custom_field.custom_field_id] %}
+    <option value="{{ custom_field_value.custom_field_value_id }}" selected>{{ custom_field_value.name }}</option>
+    {% else %}
+    <option value="{{ custom_field_value.custom_field_value_id }}">{{ custom_field_value.name }}</option>
+    {% endif %}
+    {% endfor %}
+  </select>
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'radio' %}
+<div id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  {% for custom_field_value in custom_field.custom_field_value %}
+  <label class="choice">{% if guest_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == guest_custom_field[custom_field.custom_field_id] %}
+    <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" checked>
+    {% else %}
+    <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}">
+    {% endif %}
+    {{ custom_field_value.name }}</label>
+  {% endfor %}
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'checkbox' %}
+<div id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  {% for custom_field_value in custom_field.custom_field_value %}
+  <label class="choice">{% if guest_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id in guest_custom_field[custom_field.custom_field_id] %}
+    <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" checked>
+    {% else %}
+    <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}">
+    {% endif %}
+    {{ custom_field_value.name }}</label>
+  {% endfor %}
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'text' %}
+<label id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <input type="text" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if guest_custom_field[custom_field.custom_field_id] %}{{ guest_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" id="input-payment-custom-field{{ custom_field.custom_field_id }}" class="control">
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</label>
+{% endif %}
+{% if custom_field.type == 'textarea' %}
+<label id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <textarea name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-payment-custom-field{{ custom_field.custom_field_id }}" class="control">{% if guest_custom_field[custom_field.custom_field_id] %}{{ guest_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}</textarea>
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</label>
+{% endif %}
+{% if custom_field.type == 'file' %}
+<div id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <button type="button" class="btn" id="button-payment-custom-field{{ custom_field.custom_field_id }}" data-loading-text="{{ text_loading }}">{{ button_upload }}</button>
+  <input type="hidden" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if guest_custom_field[custom_field.custom_field_id] %}{{ guest_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" id="input-payment-custom-field{{ custom_field.custom_field_id }}">
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</div>
+{% endif %}
+{% if custom_field.type == 'date' or custom_field.type == 'time' or custom_field.type == 'datetime' %}
+<label id="payment-custom-field{{ custom_field.custom_field_id }}" class="field form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+  <span>{{ custom_field.name }}</span>
+  <input type="text" class="control {{ custom_field.type }}" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-payment-custom-field{{ custom_field.custom_field_id }}" value="{% if guest_custom_field[custom_field.custom_field_id] %}{{ guest_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{% if custom_field.type == 'date' %}YYYY-MM-DD{% elseif custom_field.type == 'time' %}HH:mm{% else %}YYYY-MM-DD HH:mm{% endif %}">
+  {% if error_custom_field[custom_field.custom_field_id] %}<span class="note-error">{{ error_custom_field[custom_field.custom_field_id] }}</span>{% endif %}
+</label>
+{% endif %}
+{% endif %}
+{% endfor %}
+
+  </fieldset>
+  {% if shipping_required %}
+  <label class="choice"><input type="checkbox" name="shipping_address" value="1"{% if shipping_address %} checked{% endif %}>{{ entry_shipping }}</label>
+  {% endif %}
+  {{ captcha }}
+  <p><button type="button" id="button-guest" class="btn btn-buy" data-loading-text="{{ text_loading }}">{{ button_continue }}</button></p>
+</form>
+<script>
+liniaSortFields('#account');
+liniaSortFields('#address');
+liniaCustomGroup('index.php?route=checkout/checkout/customfield&customer_group_id=', '#guest-form');
+</script>

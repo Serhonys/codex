@@ -1,0 +1,44 @@
+{{ header }}
+<main id="blog-latest" class="page">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+
+<h1>{{ heading_title }}</h1>
+{% if articles %}
+<div class="toolbar">
+  <div class="view-toggle">
+    <button type="button" id="list-view" class="btn">{{ button_list }}</button>
+    <button type="button" id="grid-view" class="btn" aria-pressed="true">{{ button_grid }}</button>
+  </div>
+  <label>{{ text_sort }}<select onchange="location=this.value;">{% for sorts in sorts %}<option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected{% endif %}>{{ sorts.text }}</option>{% endfor %}</select></label>
+  <label>{{ text_limit }}<select onchange="location=this.value;">{% for limits in limits %}<option value="{{ limits.href }}"{% if limits.value == limit %} selected{% endif %}>{{ limits.text }}</option>{% endfor %}</select></label>
+</div>
+<ul class="products" id="product-list">{% for article in articles %}<li class="card">
+  <a class="card-media" href="{{ article.href }}">{% if article.thumb %}<img src="{{ article.thumb }}" alt="{{ article.name }}">{% endif %}</a>
+  <div class="card-body">
+    <h2><a href="{{ article.href }}">{{ article.name }}</a></h2>
+    <p class="help">{{ article.date_added }} · {{ text_views }} {{ article.viewed }}</p>
+    <p>{{ article.description }}</p>
+    {% if article.rating %}<p class="stars">{% for i in 1..5 %}{% if article.rating < i %}☆{% else %}★{% endif %}{% endfor %}</p>{% endif %}
+    <p class="card-actions"><a class="btn" href="{{ article.href }}">{{ button_more }}</a></p>
+  </div>
+</li>
+{% endfor %}</ul>
+<div class="pager"><div>{{ pagination }}</div><p>{{ results }}</p></div>
+{% else %}
+<p class="empty">{{ text_empty }}</p>
+{% endif %}
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

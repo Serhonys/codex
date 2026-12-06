@@ -1,0 +1,34 @@
+<div class="pay">
+<div id="fastlane_modal">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" data-dismiss="modal" aria-hidden="true" class="btn btn-buy"></button>
+				<h4 class="modal-title">{{ text_fastlane }}</h4>
+			</div>
+			<div class="modal-body">
+				<div id="fastlane_accordion" class="panel-group fastlane-accordion">
+					{% if shipping_required %}
+					<div>
+						<div>
+							<h4 data-original-title="{{ text_fastlane_shipping }}">{{ text_fastlane_shipping }}</h4>
+						</div>
+						<div id="fastlane_collapse_shipping">
+							<div></div>
+						</div>
+					</div>
+					{% endif %}
+					<div>
+						<div>
+							<h4 data-original-title="{{ text_fastlane_payment }}">{{ text_fastlane_payment }}</h4>
+						</div>
+						<div id="fastlane_collapse_payment">
+							<div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>

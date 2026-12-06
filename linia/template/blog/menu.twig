@@ -1,0 +1,13 @@
+{% if categories %}
+<details class="tool">
+  <summary>{{ text_blog }}</summary>
+  <ul class="module-list">
+    {% for category in categories %}
+    <li><a href="{{ category.href }}">{{ category.name }}</a>
+      {% if category.children %}<ul>{% for child in category.children %}<li><a href="{{ child.href }}">{{ child.name }}</a></li>{% endfor %}</ul>{% endif %}
+    </li>
+    {% endfor %}
+    <li><a href="{{ blog }}">{{ text_all }} {{ text_blog }}</a></li>
+  </ul>
+</details>
+{% endif %}

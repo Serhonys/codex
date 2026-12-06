@@ -1,0 +1,45 @@
+{{ header }}
+<main id="account-voucher" class="page">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+{% if error_warning %}
+<div class="alert alert-error" role="alert">{{ error_warning }}<button type="button" class="alert-close" data-dismiss="alert">×</button></div>
+{% endif %}
+
+<h1>{{ heading_title }}</h1>
+<p>{{ text_description }}</p>
+<form class="form" action="{{ action }}" method="post">
+  <label class="field is-required"><span>{{ entry_to_name }}</span><input id="input-to-name" name="to_name" value="{{ to_name }}">{% if error_to_name %}<span class="note-error">{{ error_to_name }}</span>{% endif %}</label>
+  <label class="field is-required"><span>{{ entry_to_email }}</span><input id="input-to-email" type="email" name="to_email" value="{{ to_email }}">{% if error_to_email %}<span class="note-error">{{ error_to_email }}</span>{% endif %}</label>
+  <label class="field is-required"><span>{{ entry_from_name }}</span><input id="input-from-name" name="from_name" value="{{ from_name }}">{% if error_from_name %}<span class="note-error">{{ error_from_name }}</span>{% endif %}</label>
+  <label class="field is-required"><span>{{ entry_from_email }}</span><input id="input-from-email" type="email" name="from_email" value="{{ from_email }}">{% if error_from_email %}<span class="note-error">{{ error_from_email }}</span>{% endif %}</label>
+  <fieldset><legend>{{ entry_theme }}</legend>
+    {% for voucher_theme in voucher_themes %}
+    <label class="choice"><input type="radio" name="voucher_theme_id" value="{{ voucher_theme.voucher_theme_id }}"{% if voucher_theme.voucher_theme_id == voucher_theme_id %} checked{% endif %}>{{ voucher_theme.name }}</label>
+    {% endfor %}
+    {% if error_theme %}<span class="note-error">{{ error_theme }}</span>{% endif %}
+  </fieldset>
+  <label class="field"><span>{{ entry_message }}</span><textarea id="input-message" name="message">{{ message }}</textarea></label>
+  <label class="field is-required"><span>{{ entry_amount }}</span><input id="input-amount" name="amount" value="{{ amount }}">{% if error_amount %}<span class="note-error">{{ error_amount }}</span>{% endif %}<span class="help">{{ help_amount }}</span></label>
+  {% if text_agree %}
+<label class="choice">{{ text_agree }}
+  <input type="checkbox" name="agree" value="1"{% if agree %} checked{% endif %}>
+</label>
+{% endif %}
+
+  <p class="actions"><button class="btn btn-buy" type="submit">{{ button_continue }}</button></p>
+</form>
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

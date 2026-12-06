@@ -1,0 +1,15 @@
+<details class="module"><summary class="module-title">{{ heading_title }}</summary>
+<div class="module-body">
+  <p>{{ text_shipping }}</p>
+  <label class="field"><span>{{ entry_country }}</span>
+    <select id="input-country" name="country_id" class="control"><option value="">{{ text_select }}</option>
+      {% for country in countries %}<option value="{{ country.country_id }}"{% if country.country_id == country_id %} selected{% endif %}>{{ country.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="field"><span>{{ entry_zone }}</span><select id="input-zone" name="zone_id" class="control"></select></label>
+  <label class="field"><span>{{ entry_postcode }}</span><input id="input-postcode" name="postcode" value="{{ postcode }}"></label>
+  <button type="button" id="button-quote" class="btn btn-buy" data-loading-text="{{ text_loading }}" data-apply="{{ button_shipping }}">{{ button_quote }}</button>
+</div></details>
+<script>
+liniaZones({country:'#input-country',zone:'#input-zone',postcode:'#input-postcode',url:'index.php?route=extension/total/shipping/country&country_id=',selectText:'{{ text_select }}',noneText:'{{ text_none }}',zoneId:'{{ zone_id }}'});
+</script>

@@ -1,0 +1,11 @@
+<p>{{ text_received }}</p>
+<p>{{ text_order_id }} {{ order_id }}<br>{{ text_date_added }} {{ date_added }}<br>{{ text_order_status }} {{ order_status }}</p>
+<p>{{ text_product }}</p>
+{% for product in products %}
+<p>{{ product.quantity }} × {{ product.name }} ({{ product.model }}) {{ product.total }}
+{% for option in product.option %}<br>— {{ option.name }} {{ option.value }}{% endfor %}</p>
+{% endfor %}
+{% for voucher in vouchers %}<p>1 × {{ voucher.description }} {{ voucher.amount }}</p>{% endfor %}
+<p>{{ text_total }}</p>
+{% for total in totals %}<p>{{ total.title }}: {{ total.value }}</p>{% endfor %}
+{% if comment %}<p>{{ text_comment }}</p><p>{{ comment }}</p>{% endif %}

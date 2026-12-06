@@ -1,0 +1,29 @@
+{{ header }}
+<main id="account-reward" class="page">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+<p>{{ text_total }} <strong>{{ total }}</strong></p>
+<h1>{{ heading_title }}</h1>
+{% if rewards %}
+<table class="data"><thead><tr><th>{{ column_date_added }}</th><th>{{ column_description }}</th><th>{{ column_points }}</th></tr></thead><tbody>
+{% for reward in rewards %}
+<tr><td>{{ reward.date_added }}</td><td>{% if reward.href %}<a href="{{ reward.href }}">{{ reward.description }}</a>{% else %}{{ reward.description }}{% endif %}</td><td class="num">{{ reward.points }}</td></tr>
+{% endfor %}
+</tbody></table>
+<div class="pager"><div>{{ pagination }}</div><p>{{ results }}</p></div>
+{% else %}<p class="empty">{{ text_empty }}</p>{% endif %}
+<p class="actions"><a class="btn" href="{{ continue }}">{{ button_continue }}</a></p>
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

@@ -1,0 +1,15 @@
+<fieldset>
+  <legend>{{ text_captcha }}</legend>
+  {% if route|slice(0, 9) == 'checkout/' %}
+  <label class="field is-required"><span>{{ entry_captcha }}</span>
+    <input type="text" name="captcha" id="input-payment-captcha" autocomplete="off">
+    <img src="index.php?route=extension/captcha/basic/captcha" alt="">
+  </label>
+  {% else %}
+  <label class="field is-required"><span>{{ entry_captcha }}</span>
+    <input type="text" name="captcha" id="input-captcha" autocomplete="off">
+    <img src="index.php?route=extension/captcha/basic/captcha" alt="">
+    {% if error_captcha %}<span class="note-error">{{ error_captcha }}</span>{% endif %}
+  </label>
+  {% endif %}
+</fieldset>

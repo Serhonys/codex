@@ -1,0 +1,21 @@
+<div class="pay">
+<div id="paypal_modal">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<button type="button" data-dismiss="modal" aria-hidden="true" class="btn btn-buy"></button>
+				<h4 class="modal-title">{{ text_paypal_applepay_title }}</h4>
+			</div>
+			<div class="modal-body">
+				<div id="paypal_form">
+					{% if applepay_button_status %}
+					<div id="applepay_button" class="applepay-button">
+						<div id="applepay_button_container" class="applepay-button-container paypal-spinner"></div>
+					</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</div>

@@ -1,0 +1,15 @@
+{% if reviews %}
+{% for review in reviews %}
+<article class="card" style="margin-bottom:12px">
+  <div class="card-body">
+    <h3>{{ review.author }}</h3>
+    <p class="help">{{ review.date_added }}</p>
+    <p>{{ review.text }}</p>
+    <p class="stars">{% for i in 1..5 %}{% if review.rating < i %}☆{% else %}★{% endif %}{% endfor %}</p>
+  </div>
+</article>
+{% endfor %}
+<div class="pager"><div>{{ pagination }}</div><p>{{ results }}</p></div>
+{% else %}
+<p>{{ text_no_reviews }}</p>
+{% endif %}

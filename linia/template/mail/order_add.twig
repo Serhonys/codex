@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>{{ title|default('') }}</title></head>
+<body style="margin:0;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;">
+<div style="max-width:680px;margin:0 auto;padding:24px;">
+
+{% if logo %}<p><a href="{{ store_url }}"><img src="{{ logo }}" alt="{{ store_name }}" style="border:0;max-width:220px;"></a></p>{% endif %}
+<p>{{ text_greeting }}</p>
+{% if customer_id %}<p>{{ text_link }}</p><p><a href="{{ link }}" style="color:#c8102e;">{{ link }}</a></p>{% endif %}
+{% if download %}<p>{{ text_download }}</p><p><a href="{{ download }}" style="color:#1f8a4c;">{{ download }}</a></p>{% endif %}
+<table style="width:100%;border-collapse:collapse;margin:16px 0;">
+<tr><td style="border:1px solid #111;padding:8px;background:#f5f5f5;" colspan="2">{{ text_order_detail }}</td></tr>
+<tr><td style="border:1px solid #111;padding:8px;vertical-align:top;">
+<strong>{{ text_order_id }}</strong> {{ order_id }}<br>
+<strong>{{ text_date_added }}</strong> {{ date_added }}<br>
+<strong>{{ text_payment_method }}</strong> {{ payment_method }}<br>
+{% if shipping_method %}<strong>{{ text_shipping_method }}</strong> {{ shipping_method }}{% endif %}
+</td><td style="border:1px solid #111;padding:8px;vertical-align:top;">
+<strong>{{ text_email }}</strong> {{ email }}<br>
+<strong>{{ text_telephone }}</strong> {{ telephone }}<br>
+<strong>{{ text_ip }}</strong> {{ ip }}<br>
+<strong>{{ text_order_status }}</strong> {{ order_status }}
+</td></tr></table>
+{% if comment %}<p><strong>{{ text_instruction }}</strong><br>{{ comment }}</p>{% endif %}
+<table style="width:100%;border-collapse:collapse;">
+<tr><td style="border:1px solid #111;padding:8px;background:#f5f5f5;">{{ text_payment_address }}</td>
+{% if shipping_address %}<td style="border:1px solid #111;padding:8px;background:#f5f5f5;">{{ text_shipping_address }}</td>{% endif %}</tr>
+<tr><td style="border:1px solid #111;padding:8px;">{{ payment_address }}</td>
+{% if shipping_address %}<td style="border:1px solid #111;padding:8px;">{{ shipping_address }}</td>{% endif %}</tr>
+</table>
+<table style="width:100%;border-collapse:collapse;margin-top:16px;">
+<tr>
+<td style="border:1px solid #111;padding:8px;background:#111;color:#fff;">{{ text_product }}</td>
+<td style="border:1px solid #111;padding:8px;background:#111;color:#fff;">{{ text_model }}</td>
+<td style="border:1px solid #111;padding:8px;background:#111;color:#fff;">{{ text_quantity }}</td>
+<td style="border:1px solid #111;padding:8px;background:#111;color:#fff;">{{ text_price }}</td>
+<td style="border:1px solid #111;padding:8px;background:#111;color:#fff;">{{ text_total }}</td>
+</tr>
+{% for product in products %}
+<tr>
+<td style="border:1px solid #111;padding:8px;">{{ product.name }}{% for option in product.option %}<br><small>{{ option.name }}: {{ option.value }}</small>{% endfor %}</td>
+<td style="border:1px solid #111;padding:8px;">{{ product.model }}</td>
+<td style="border:1px solid #111;padding:8px;">{{ product.quantity }}</td>
+<td style="border:1px solid #111;padding:8px;">{{ product.price }}</td>
+<td style="border:1px solid #111;padding:8px;">{{ product.total }}</td>
+</tr>
+{% endfor %}
+{% for voucher in vouchers %}
+<tr><td style="border:1px solid #111;padding:8px;">{{ voucher.description }}</td><td style="border:1px solid #111;padding:8px;"></td><td style="border:1px solid #111;padding:8px;">1</td><td style="border:1px solid #111;padding:8px;">{{ voucher.amount }}</td><td style="border:1px solid #111;padding:8px;">{{ voucher.amount }}</td></tr>
+{% endfor %}
+{% for total in totals %}
+<tr><td colspan="4" style="border:1px solid #111;padding:8px;text-align:right;"><strong>{{ total.title }}</strong></td><td style="border:1px solid #111;padding:8px;">{{ total.text }}</td></tr>
+{% endfor %}
+</table>
+<p>{{ text_footer }}</p>
+
+</div></body></html>

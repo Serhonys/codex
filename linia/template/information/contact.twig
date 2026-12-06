@@ -1,0 +1,64 @@
+{{ header }}
+<main id="information-contact" class="page">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+
+<h1>{{ heading_title }}</h1>
+<h2>{{ text_location }}</h2>
+<article class="card" style="margin-bottom:16px">
+  <div class="card-body split">
+    {% if image %}<img src="{{ image }}" alt="{{ store }}">{% endif %}
+    <div>
+      <strong>{{ store }}</strong>
+      <address>{{ address }}</address>
+      {% if geocode %}<a class="btn" href="https://maps.google.com/maps?q={{ geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" rel="noopener">{{ button_map }}</a>{% endif %}
+      <p><strong>{{ text_telephone }}</strong><br>{{ telephone }}</p>
+      {% if fax %}<p><strong>{{ text_fax }}</strong><br>{{ fax }}</p>{% endif %}
+      {% if open %}<p><strong>{{ text_open }}</strong><br>{{ open }}</p>{% endif %}
+      {% if comment %}<p><strong>{{ text_comment }}</strong><br>{{ comment }}</p>{% endif %}
+    </div>
+  </div>
+</article>
+{% if locations %}
+<h2>{{ text_store }}</h2>
+{% for location in locations %}
+<details class="step" {% if loop.first %}open{% endif %}>
+  <summary class="step-title">{{ location.name }}</summary>
+  <div class="step-body">
+    {% if location.image %}<img src="{{ location.image }}" alt="{{ location.name }}">{% endif %}
+    <address>{{ location.address }}</address>
+    {% if location.geocode %}<a class="btn" href="https://maps.google.com/maps?q={{ location.geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" rel="noopener">{{ button_map }}</a>{% endif %}
+    <p>{{ text_telephone }} {{ location.telephone }}</p>
+    {% if location.fax %}<p>{{ text_fax }} {{ location.fax }}</p>{% endif %}
+    {% if location.open %}<p>{{ text_open }} {{ location.open }}</p>{% endif %}
+    {% if location.comment %}<p>{{ location.comment }}</p>{% endif %}
+  </div>
+</details>
+{% endfor %}
+{% endif %}
+{% if error_warning %}
+<div class="alert alert-error" role="alert">{{ error_warning }}<button type="button" class="alert-close" data-dismiss="alert">×</button></div>
+{% endif %}
+
+<form class="form" action="{{ action }}" method="post" enctype="multipart/form-data">
+  <h2>{{ text_contact }}</h2>
+  <label class="field is-required"><span>{{ entry_name }}</span><input id="input-name" name="name" value="{{ name }}" required>{% if error_name %}<span class="note-error">{{ error_name }}</span>{% endif %}</label>
+  <label class="field is-required"><span>{{ entry_email }}</span><input id="input-email" type="email" name="email" value="{{ email }}" required>{% if error_email %}<span class="note-error">{{ error_email }}</span>{% endif %}</label>
+  <label class="field is-required"><span>{{ entry_enquiry }}</span><textarea id="input-enquiry" name="enquiry" required>{{ enquiry }}</textarea>{% if error_enquiry %}<span class="note-error">{{ error_enquiry }}</span>{% endif %}</label>
+  {{ captcha }}
+  <p class="actions"><button class="btn btn-buy" type="submit">{{ button_submit }}</button></p>
+</form>
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

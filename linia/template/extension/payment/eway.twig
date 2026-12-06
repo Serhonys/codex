@@ -1,0 +1,172 @@
+<div class="pay">
+{% if error %}
+<div>{{ text_payment_error }}: {{ error }}</div>
+{% else %}
+<form action="{{ action }}" method="POST" id="eway-payment-form" class="pay-form">
+  <fieldset id="payment">
+    <legend>{{ text_credit_card }}</legend>
+    <input type="hidden" name="EWAY_ACCESSCODE" value="{{ AccessCode }}">
+    {% if text_testing %}
+      <div>{{ text_testing }}</div>
+    {% endif %}
+    <div class="form-group">
+      <div>
+        <ul>
+          {% if payment_type.visa == 1 or payment_type.mastercard == 1 or payment_type.diners == 1 or payment_type.jcb == 1 or payment_type.amex == 1 %}
+            <label class="choice"> <input type="radio" name="EWAY_PAYMENTTYPE" id="eway-radio-cc" value="creditcard" checked="checked" onchange="javascript:select_eWAYPaymentOption('creditcard')">
+              {% if payment_type.visa == 1 %} <img src="catalog/view/theme/default/image/eway_creditcard_visa.png" alt="Visa"> {% endif %}
+              {% if payment_type.mastercard == 1 %} <img src="catalog/view/theme/default/image/eway_creditcard_master.png" alt="MasterCard"> {% endif %}
+              {% if payment_type.diners == 1 %} <img src="catalog/view/theme/default/image/eway_creditcard_diners.png" alt="Diners Club"> {% endif %}
+              {% if payment_type.jcb == 1 %} <img src="catalog/view/theme/default/image/eway_creditcard_jcb.png" alt="JCB"> {% endif %}
+              {% if payment_type.amex == 1 %} <img src="catalog/view/theme/default/image/eway_creditcard_amex.png" alt="AMEX"> {% endif %} </label>
+          {% endif %}
+          {% if payment_type.paypal == 1 %}
+            <label class="choice"> <input type="radio" name="EWAY_PAYMENTTYPE" value="paypal" onchange="javascript:select_eWAYPaymentOption(paypal)"> <img src="catalog/view/theme/default/image/eway_paypal.png" alt="{{ text_card_type_pp }}"></label>
+          {% endif %}
+          {% if payment_type.masterpass == 1 %}
+            <label class="choice"> <input type="radio" name="EWAY_PAYMENTTYPE" value="masterpass" onchange="javascript:select_eWAYPaymentOption(masterpass)"> <img src="catalog/view/theme/default/image/eway_masterpass.png" alt="{{ text_card_type_mp }}"></label>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+    {% if payment_type.paypal == 1 %}
+      <p id="tip-paypal">{{ text_type_help }}{{ text_card_type_pp }}</p>
+    {% endif %}
+    {% if payment_type.masterpass == 1 %}
+      <p id="tip-masterpass">{{ text_type_help }}{{ text_card_type_mp }}</p>
+    {% endif %}
+    {% if payment_type.visa == 1 or payment_type.mastercard == 1 or payment_type.diners == 1 or payment_type.jcb == 1 or payment_type.amex == 1 %}
+    <div id="creditcard-info">
+      <div class="form-group">
+        <label for="eway-cardname" class="choice">{{ entry_cc_name }}</label>
+        <div>
+          <input name="EWAY_CARDNAME" type="text" value="" id="eway-cardname" placeholder="{{ entry_cc_name }}" autocomplete="off" class="control"> <span id="ewaycard-error"></span></div>
+      </div>
+      <div class="form-group">
+        <label for="eway-cardnumber" class="choice">{{ entry_cc_number }}</label>
+        <div>
+          <input name="EWAY_CARDNUMBER" type="text" maxlength="19" id="eway-cardnumber" value="" placeholder="{{ entry_cc_number }}" autocomplete="off" pattern="\d*" class="control"> <span id="ewaynumber-error"></span></div>
+      </div>
+      <div class="form-group">
+        <label for="eway-card-expiry-month" class="choice">{{ entry_cc_expire_date }}</label>
+        <div>
+          <select name="EWAY_CARDEXPIRYMONTH" id="eway-card-expiry-month" class="control">
+            {% for month in months %}
+              <option value="{{ month.value }}">{{ month.text }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <select name="EWAY_CARDEXPIRYYEAR" id="eway-card-expiry-year" class="control">
+			{% for year in year_expire %}
+            <option value="{{ year.value }}">{{ year.text }}</option>
+            {% endfor %}
+          </select>
+          <div id="expiry-error"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="eway-cardcvn" class="choice">{{ entry_cc_cvv2 }}</label>
+        <div>
+          <input name="EWAY_CARDCVN" type="text" maxlength="4" value="" placeholder="{{ entry_cc_cvv2 }}" id="eway-cardcvn" autocomplete="off" pattern="\d*" class="control"> <span id="cvn-details" class="help"> {{ help_cvv }}
+            {% if 'amex' in payment_type %}
+              
+              {{ help_cvv_amex }}
+            {% endif %} </span>
+          
+          <span id="ewaycvn-error"></span></div>
+      </div>
+      {% endif %}
+  </fieldset>
+</form>
+<div>
+  <div>
+    <input type="button" value="{{ button_confirm }}" id="button-confirm" data-loading-text="{{ text_loading }}" class="btn btn-buy">
+  </div>
+</div>
+
+{% endif %}
+</div>
+<script language="JavaScript" type="text/javascript">//<!--
+function select_eWAYPaymentOption(v) {
+	if ($("#creditcard-info").length) {
+		$("#creditcard-info").hide();
+	}
+	if ($("#tip-paypal").length) {
+		$("#tip-paypal").hide();
+	}
+	if ($("#tip-masterpass").length) {
+		$("#tip-masterpass").hide();
+	}
+	if ($("#tip-vme").length) {
+		$("#tip-vme").hide();
+	}
+	if (v == 'creditcard') {
+		$("#creditcard-info").show();
+	} else {
+		$("#tip-" + v).show();
+	}
+}
+
+//--></script>
+<script type="text/javascript"><!--
+$('#button-confirm').bind('click', function() {
+
+	if ($('#eway-radio-cc').is(':checked')) {
+		var eway_error = false;
+		if ($('#eway-cardname').val().length < 1) {
+			eway_error = true;
+			$('#ewaycard-error').html('{{ error_empty_name }}');
+		} else {
+			$('#ewaycard-error').empty();
+		}
+
+		var ccnum_regex = new RegExp("^[0-9]{13,19}$");
+		if (!ccnum_regex.test($('#eway-cardnumber').val().replace(/ /g, '')) || !luhn10($('#eway-cardnumber').val())) {
+			eway_error = true;
+			$('#ewaynumber-error').html('{{ error_invalid_card }}');
+		} else {
+			$('#ewaynumber-error').empty();
+		}
+
+		var cc_year = parseInt($('#eway-card-expiry-year').val(), 10);
+		var cc_month = parseInt($('#eway-card-expiry-month').val(), 10);
+
+		var cc_expiry = new Date(cc_year, cc_month, 1);
+		var cc_expired = new Date(cc_expiry - 1);
+		var today = new Date();
+
+		if (today.getTime() > cc_expired.getTime()) {
+			eway_error = true;
+			$('#expiry-error').html('{{ error_expiry_date }}');
+		} else {
+			$('#expiry-error').empty();
+		}
+
+		var ccv_regex = new RegExp("^[0-9]{3,4}$");
+		if (!ccv_regex.test($('#eway-cardcvn').val().replace(/ /g, ''))) {
+			eway_error = true;
+			$('#ewaycvn-error').html('{{ error_cvv }}');
+		} else {
+			$('#ewaycvn-error').empty();
+		}
+
+		if (eway_error) {
+			return false;
+		}
+	}
+
+	$('#eway-payment-form').submit();
+	$('#button-confirm').button('loading');
+	$("#button-confirm").prop('disabled', true);
+
+});
+
+var luhn10 = function(a, b, c, d, e) {
+	for (d = +a[b = a.length - 1], e = 0; b--;) {
+		c = +a[b], d += ++e % 2 ? 2 * c % 10 + (c > 4) : c;
+	}
+	return !(d % 10)
+};
+
+//--></script>
