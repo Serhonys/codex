@@ -1,0 +1,44 @@
+{{ header }}
+<main id="account-tracking" class="page">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+
+<h1>{{ heading_title }}</h1>
+<p>{{ text_description }}</p>
+<form class="form">
+  <label class="field"><span>{{ entry_code }}</span><textarea id="input-code" readonly>{{ code }}</textarea><span class="help">{{ help_code }}</span></label>
+  <label class="field"><span>{{ entry_generator }}</span><input id="input-generator" name="product"><span class="help">{{ help_generator }}</span></label>
+  <label class="field"><span>{{ entry_link }}</span><textarea id="input-link" name="link"></textarea></label>
+</form>
+<p class="actions"><a class="btn" href="{{ continue }}">{{ button_continue }}</a></p>
+<script>
+$('#input-generator').autocomplete({
+  source: function (request, response) {
+    $.ajax({
+      url: 'index.php?route=account/tracking/autocomplete&filter_name=' + encodeURIComponent(request) + '&tracking=' + encodeURIComponent($('#input-code').val()),
+      dataType: 'json',
+      success: function (json) {
+        response($.map(json, function (item) { return { label: item.name, value: item.link }; }));
+      }
+    });
+  },
+  select: function (item) {
+    $('#input-generator').val(item.label);
+    $('#input-link').val(item.value);
+  }
+});
+</script>
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

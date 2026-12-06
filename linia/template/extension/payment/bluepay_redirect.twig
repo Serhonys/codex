@@ -1,0 +1,85 @@
+<form id="payment" class="pay-form" method="post">
+  <fieldset>
+    <legend>{{ text_credit_card }}</legend>
+    {% if existing_cards %}
+    <div class="field">
+      <span>{{ entry_card }}</span>
+      <label class="choice"><input type="radio" name="new-existing" value="existing" checked>{{ entry_card_existing }}</label>
+      <label class="choice"><input type="radio" name="new-existing" value="new">{{ entry_card_new }}</label>
+    </div>
+    <div id="card-existing">
+      <label class="field" for="Token"><span>{{ entry_cc_choice }}</span>
+        <select name="RRNO" class="control">
+          {% for existing_card in existing_cards %}
+          <option value="{{ existing_card.token }}">{{ text_card_type }} {{ existing_card.type }}, {{ text_card_digits }} {{ existing_card.digits }}, {{ text_card_expiry }} {{ existing_card.expiry }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="field" for="input-cc-cvv2"><span>{{ entry_cc_cvv2 }}</span>
+        <input type="text" name="CVCCVV2" id="input-cc-cvv2" placeholder="{{ entry_cc_cvv2 }}" class="control">
+      </label>
+    </div>
+    {% endif %}
+    <div id="card-new">
+      <label class="field" for="input-cc-number"><span>{{ entry_cc_number }}</span>
+        <input type="text" name="CC_NUM" id="input-cc-number" placeholder="{{ entry_cc_number }}" class="control">
+      </label>
+      <div class="field">
+        <span>{{ entry_cc_expire_date }}</span>
+        <select name="CC_EXPIRES_MONTH" id="input-cc-expire-date" class="control">
+          {% for month in months %}
+          <option value="{{ month.value }}">{{ month.text }}</option>
+          {% endfor %}
+        </select>
+        <select name="CC_EXPIRES_YEAR" class="control">
+          {% for year in year_expire %}
+          <option value="{{ year.value }}">{{ year.text }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <label class="field" for="input-cc-cvv2-new"><span>{{ entry_cc_cvv2 }}</span>
+        <input type="text" name="CVCCVV2" id="input-cc-cvv2-new" placeholder="{{ entry_cc_cvv2 }}" class="control">
+      </label>
+      {% if bluepay_redirect_card %}
+      <label class="choice" for="input-cc-save"><input id="input-cc-save" type="checkbox" name="CreateToken" value="1"> {{ entry_card_save }}</label>
+      {% endif %}
+    </div>
+  </fieldset>
+  <p><input type="button" value="{{ button_confirm }}" id="button-confirm" data-loading-text="{{ text_loading }}" class="btn btn-buy"></p>
+</form>
+<script>
+$(function () {
+  {% if existing_cards %}
+  $('#card-new :input').prop('disabled', true);
+  {% endif %}
+});
+$('input[name="new-existing"]').on('change', function () {
+  if (this.value === 'existing') {
+    $('#card-existing').show();
+    $('#card-new').hide();
+    $('#card-new :input').prop('disabled', true);
+    $('#card-existing :input').prop('disabled', false);
+  } else {
+    $('#card-existing').hide();
+    $('#card-new').show();
+    $('#card-new :input').prop('disabled', false);
+    $('#card-existing :input').prop('disabled', true);
+  }
+});
+$('#button-confirm').on('click', function () {
+  var $button = $(this);
+  $.ajax({
+    url: 'index.php?route=extension/payment/bluepay_redirect/send',
+    type: 'post',
+    data: $('#card-new :input:enabled, #payment select:enabled, #card-existing :input:enabled'),
+    dataType: 'json',
+    cache: false,
+    beforeSend: function () { $button.button('loading'); },
+    complete: function () { $button.button('reset'); },
+    success: function (json) {
+      if (json.error) { alert(json.error); }
+      if (json.redirect) { location = json.redirect; }
+    }
+  });
+});
+</script>

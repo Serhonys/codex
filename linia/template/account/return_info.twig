@@ -1,0 +1,46 @@
+{{ header }}
+<main id="account-return" class="page">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+
+<h1>{{ heading_title }}</h1>
+<h2>{{ text_return_detail }}</h2>
+<ul class="facts">
+  <li>{{ text_return_id }} #{{ return_id }}</li>
+  <li>{{ text_date_added }} {{ date_added }}</li>
+  <li>{{ text_order_id }} #{{ order_id }}</li>
+  <li>{{ text_date_ordered }} {{ date_ordered }}</li>
+</ul>
+<h2>{{ text_product }}</h2>
+<table class="data">
+  <thead><tr><th>{{ column_product }}</th><th>{{ column_model }}</th><th>{{ column_quantity }}</th></tr></thead>
+  <tbody><tr><td>{{ product }}</td><td>{{ model }}</td><td>{{ quantity }}</td></tr></tbody>
+</table>
+<table class="data">
+  <tbody>
+    <tr><th>{{ column_reason }}</th><td>{{ reason }}</td></tr>
+    <tr><th>{{ column_opened }}</th><td>{{ opened }}</td></tr>
+    <tr><th>{{ column_action }}</th><td>{{ action }}</td></tr>
+    {% if comment %}<tr><th>{{ text_comment }}</th><td>{{ comment }}</td></tr>{% endif %}
+  </tbody>
+</table>
+{% if histories %}
+<h2>{{ text_history }}</h2>
+<table class="data"><thead><tr><th>{{ column_date_added }}</th><th>{{ column_status }}</th><th>{{ column_comment }}</th></tr></thead>
+<tbody>{% for history in histories %}<tr><td>{{ history.date_added }}</td><td>{{ history.status }}</td><td>{{ history.comment }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p>{{ text_no_results }}</p>{% endif %}
+<p class="actions"><a class="btn" href="{{ continue }}">{{ button_continue }}</a></p>
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

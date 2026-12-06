@@ -1,0 +1,29 @@
+{{ header }}
+<main id="account-sagepay" class="page">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+
+{% if success %}<div class="alert alert-ok">{{ success }}</div>{% endif %}
+{% if error_warning %}<div class="alert alert-error">{{ error_warning }}</div>{% endif %}
+<h1>{{ heading_title }}</h1>
+{% if cards %}
+<table class="data"><thead><tr><th>{{ column_type }}</th><th>{{ column_digits }}</th><th>{{ column_expiry }}</th><th></th></tr></thead>
+<tbody>{% for card in cards %}<tr><td>{{ card.type }}</td><td>{{ card.digits }}</td><td>{{ card.expiry }}</td>
+<td><a class="btn btn-remove" href="{{ delete }}{{ card.card_id }}">{{ button_delete }}</a></td></tr>{% endfor %}</tbody></table>
+<div class="pager"><div>{{ pagination }}</div><p>{{ results }}</p></div>
+{% else %}<p class="empty">{{ text_empty }}</p>{% endif %}
+<p class="actions"><a class="btn" href="{{ back }}">{{ button_back }}</a><a class="btn btn-buy" href="{{ add }}">{{ button_new_card }}</a></p>
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

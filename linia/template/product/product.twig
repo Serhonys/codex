@@ -1,0 +1,200 @@
+{{ header }}
+<main id="product-product" class="page" data-product-id="{{ product_id }}">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+
+<div class="product">
+  <div>
+    {% if thumb or images %}
+    <div class="gallery">
+      <a id="gallery-open" class="gallery-main" href="{{ popup }}"><img id="gallery-image" src="{{ thumb }}" alt="{{ heading_title }}"></a>
+      {% if images %}
+      <div class="thumbs">
+        <button type="button" data-full="{{ popup }}" data-thumb="{{ thumb }}"><img src="{{ thumb }}" alt=""></button>
+        {% for image in images %}
+        <button type="button" data-full="{{ image.popup }}" data-thumb="{{ image.thumb }}"><img src="{{ image.thumb }}" alt="{{ heading_title }}"></button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+  <div>
+    <h1>{{ heading_title }}</h1>
+    <ul class="facts">
+      {% if manufacturer %}<li>{{ text_manufacturer }} <a href="{{ manufacturers }}">{{ manufacturer }}</a></li>{% endif %}
+      <li>{{ text_model }} {{ model }}</li>
+      <li>{% set stock_text = stock ~ '' %}{% if stock_text == (text_instock ~ '') or stock_text matches '/^[0-9]+$/' %}<span class="stock-in">{{ text_stock }} {{ stock }}</span>{% else %}<span class="stock-out">{{ text_stock }} {{ stock }}</span>{% endif %}</li>
+      {% if reward %}<li>{{ text_reward }} {{ reward }}</li>{% endif %}
+    </ul>
+    {% if price %}
+    <p class="price">{% if not special %}{{ price }}{% else %}<s>{{ price }}</s> <span class="price-new">{{ special }}</span>{% endif %}
+      {% if tax %}<span class="help"> {{ text_tax }} {{ tax }}</span>{% endif %}
+      {% if points %}<span class="help"> {{ text_points }} {{ points }}</span>{% endif %}
+    </p>
+    {% if discounts %}<ul>{% for discount in discounts %}<li>{{ discount.quantity }}{{ text_discount }}{{ discount.price }}</li>{% endfor %}</ul>{% endif %}
+    {% endif %}
+    {% if review_status %}
+    <p class="stars">{% for i in 1..5 %}{% if rating < i %}☆{% else %}★{% endif %}{% endfor %}
+      <a href="#tab-review" onclick="document.getElementById('tabbtn-review').click();return false;">{{ reviews }}</a>
+    </p>
+    {% endif %}
+    <div id="product">
+      
+{% if options %}
+<h2>{{ text_option }}</h2>
+{% for option in options %}
+{% if option.type == 'select' %}
+<label class="field{% if option.required %} is-required{% endif %}">
+  <span>{{ option.name }}</span>
+  <select name="option[{{ option.product_option_id }}]" id="input-option{{ option.product_option_id }}" class="control">
+    <option value="">{{ text_select }}</option>
+    {% for option_value in option.product_option_value %}
+    <option value="{{ option_value.product_option_value_id }}">{{ option_value.name }}{% if option_value.price %} ({{ option_value.price_prefix }}{{ option_value.price }}){% endif %}</option>
+    {% endfor %}
+  </select>
+</label>
+{% endif %}
+{% if option.type == 'radio' %}
+<div class="field{% if option.required %} is-required{% endif %}" id="input-option{{ option.product_option_id }}">
+  <span>{{ option.name }}</span>
+  {% for option_value in option.product_option_value %}
+  <label class="choice">
+    <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}">
+    {% if option_value.image %}<img src="{{ option_value.image }}" alt="{{ option_value.name }}" width="40" height="40">{% endif %}
+    {{ option_value.name }}{% if option_value.price %} ({{ option_value.price_prefix }}{{ option_value.price }}){% endif %}
+  </label>
+  {% endfor %}
+</div>
+{% endif %}
+{% if option.type == 'checkbox' %}
+<div class="field{% if option.required %} is-required{% endif %}" id="input-option{{ option.product_option_id }}">
+  <span>{{ option.name }}</span>
+  {% for option_value in option.product_option_value %}
+  <label class="choice">
+    <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}">
+    {% if option_value.image %}<img src="{{ option_value.image }}" alt="{{ option_value.name }}" width="40" height="40">{% endif %}
+    {{ option_value.name }}{% if option_value.price %} ({{ option_value.price_prefix }}{{ option_value.price }}){% endif %}
+  </label>
+  {% endfor %}
+</div>
+{% endif %}
+{% if option.type == 'text' %}
+<label class="field{% if option.required %} is-required{% endif %}"><span>{{ option.name }}</span>
+  <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option{{ option.product_option_id }}">
+</label>
+{% endif %}
+{% if option.type == 'textarea' %}
+<label class="field{% if option.required %} is-required{% endif %}"><span>{{ option.name }}</span>
+  <textarea name="option[{{ option.product_option_id }}]" id="input-option{{ option.product_option_id }}">{{ option.value }}</textarea>
+</label>
+{% endif %}
+{% if option.type == 'file' %}
+<div class="field{% if option.required %} is-required{% endif %}">
+  <span>{{ option.name }}</span>
+  <button type="button" class="btn" id="button-upload{{ option.product_option_id }}" data-loading-text="{{ text_loading }}">{{ button_upload }}</button>
+  <input type="hidden" name="option[{{ option.product_option_id }}]" id="input-option{{ option.product_option_id }}">
+</div>
+{% endif %}
+{% if option.type == 'date' or option.type == 'time' or option.type == 'datetime' %}
+<label class="field{% if option.required %} is-required{% endif %}"><span>{{ option.name }}</span>
+  <input type="text" class="{{ option.type }}" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option{{ option.product_option_id }}" placeholder="{% if option.type == 'date' %}YYYY-MM-DD{% elseif option.type == 'time' %}HH:mm{% else %}YYYY-MM-DD HH:mm{% endif %}">
+</label>
+{% endif %}
+{% endfor %}
+{% endif %}
+
+      {% if recurrings %}
+      <label class="field is-required"><span>{{ text_payment_recurring }}</span>
+        <select name="recurring_id" class="control"><option value="">{{ text_select }}</option>
+          {% for recurring in recurrings %}<option value="{{ recurring.recurring_id }}">{{ recurring.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <div id="recurring-description" class="help"></div>
+      {% endif %}
+      <div class="qty-row">
+        <label class="field"><span>{{ entry_qty }}</span><input id="input-quantity" name="quantity" value="{{ minimum }}" inputmode="numeric"></label>
+        <input type="hidden" name="product_id" value="{{ product_id }}">
+        <button type="button" id="button-cart" class="btn btn-buy" data-loading-text="{{ text_loading }}">{{ button_cart }}</button>
+        <button type="button" class="btn" onclick="wishlist.add('{{ product_id }}');">{{ button_wishlist }}</button>
+        <button type="button" class="btn" onclick="compare.add('{{ product_id }}');">{{ button_compare }}</button>
+      </div>
+      {% if minimum > 1 %}<p class="alert">{{ text_minimum }}</p>{% endif %}
+    </div>
+  </div>
+</div>
+<div class="tabs" role="tablist">
+  <button type="button" id="tabbtn-description" role="tab" aria-selected="true" aria-controls="tab-description">{{ tab_description }}</button>
+  {% if attribute_groups %}<button type="button" id="tabbtn-specification" role="tab" aria-selected="false" aria-controls="tab-specification">{{ tab_attribute }}</button>{% endif %}
+  {% if review_status %}<button type="button" id="tabbtn-review" role="tab" aria-selected="false" aria-controls="tab-review">{{ tab_review }}</button>{% endif %}
+</div>
+<div id="tab-description" class="tab-panel prose" role="tabpanel">{{ description }}</div>
+{% if attribute_groups %}
+<div id="tab-specification" class="tab-panel" role="tabpanel" hidden>
+  {% for attribute_group in attribute_groups %}
+  <h2>{{ attribute_group.name }}</h2>
+  <table class="data">{% for attribute in attribute_group.attribute %}<tr><th>{{ attribute.name }}</th><td>{{ attribute.text }}</td></tr>{% endfor %}</table>
+  {% endfor %}
+</div>
+{% endif %}
+{% if review_status %}
+<div id="tab-review" class="tab-panel" role="tabpanel" hidden>
+  <div id="review"></div>
+  <form id="form-review" class="form">
+    <h2>{{ text_write }}</h2>
+    {% if review_guest %}
+    <label class="field is-required"><span>{{ entry_name }}</span><input name="name" id="input-name" value="{{ customer_name }}"></label>
+    <label class="field is-required"><span>{{ entry_review }}</span><textarea name="text" id="input-review"></textarea><span class="help">{{ text_note }}</span></label>
+    <div class="field is-required"><span>{{ entry_rating }}</span>
+      {% for i in 1..5 %}<label class="choice"><input type="radio" name="rating" value="{{ i }}"> {{ i }}</label>{% endfor %}
+    </div>
+    {{ captcha }}
+    <p><button type="button" id="button-review" class="btn btn-buy" data-loading-text="{{ text_loading }}">{{ button_continue }}</button></p>
+    {% else %}
+    <div class="prose">{{ text_login }}</div>
+    {% endif %}
+  </form>
+</div>
+{% endif %}
+{% if products %}
+<h2>{{ text_related }}</h2>
+<ul class="products">{% for product in products %}<li class="card">
+  <a class="card-media" href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}"></a>
+  <div class="card-body">
+    <h2><a href="{{ product.href }}">{{ product.name }}</a></h2>
+    {% if product.description %}<p>{{ product.description }}</p>{% endif %}
+    {% if product.rating %}<p class="stars">{% for i in 1..5 %}{% if product.rating < i %}☆{% else %}★{% endif %}{% endfor %}</p>{% endif %}
+    {% if product.price %}
+    <p class="price">{% if not product.special %}{{ product.price }}{% else %}<s>{{ product.price }}</s> <span class="price-new">{{ product.special }}</span>{% endif %}
+    {% if product.tax %}<span class="help"> {{ text_tax }} {{ product.tax }}</span>{% endif %}</p>
+    {% endif %}
+    <div class="card-actions">
+      <button type="button" class="btn btn-buy" onclick="cart.add('{{ product.product_id }}'{% if product.minimum %}, '{{ product.minimum }}'{% endif %});">{{ button_cart }}</button>
+      <button type="button" class="btn" onclick="wishlist.add('{{ product.product_id }}');">{{ button_wishlist }}</button>
+      <button type="button" class="btn" onclick="compare.add('{{ product.product_id }}');">{{ button_compare }}</button>
+    </div>
+  </div>
+</li>
+{% endfor %}</ul>
+{% endif %}
+{% if tags %}
+<p>{{ text_tags }}
+{% for i in 0..tags|length - 1 %}
+{% if i %}, {% endif %}<a href="{{ tags[i].href }}">{{ tags[i].tag }}</a>
+{% endfor %}
+</p>
+{% endif %}
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

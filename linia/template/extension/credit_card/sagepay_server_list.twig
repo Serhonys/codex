@@ -1,0 +1,102 @@
+<div class="pay">
+{{ header }}
+<div>
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  {% if success %}
+  <div> {{ success }}</div>
+  {% endif %}
+  {% if error_warning %}
+  <div> {{ error_warning }}</div>
+  {% endif %}
+  <div>{{ column_left }}    {% if column_left and column_right %}
+    {% set class = 'col-sm-6' %}
+    {% elseif column_left or column_right %}
+    {% set class = 'col-sm-9' %}
+    {% else %}
+    {% set class = 'col-sm-12' %}
+    {% endif %}
+    <div id="content" class="{{ class }}">{{ content_top }}
+      <h1>{{ heading_title }}</h1>
+      <div>
+        <table class="data">
+          <thead>
+            <tr>
+              <td>{{ column_type }}</td>
+              <td>{{ column_digits }}</td>
+              <td>{{ column_expiry }}</td>
+            </tr>
+          </thead>
+          <tbody>
+          
+          {% if cards %}
+          {% for card in cards %}
+          <tr>
+            <td>{{ card.type }}</td>
+            <td>{{ card.digits }}</td>
+            <td>{{ card.expiry }}</td>
+            <td><a href="{{ delete }}  {{ card.card_id }}" class="btn btn-buy">{{ button_delete }}</a></td>
+          </tr>
+          {% endfor %}
+          {% else %}
+          <tr>
+            <td>{{ text_empty }}</td>
+          </tr>
+          {% endif %}
+            </tbody>
+          
+        </table>
+      </div>
+      <div>
+        <div>{{ pagination }}</div>
+        <div>{{ results }}</div>
+      </div>
+      <div>
+        <div><a href="{{ back }}" class="btn btn-buy">{{ button_back }}</a></div>
+        <div>
+          <input type="button" value="{{ button_new_card }}" id="button-add-card" data-loading-text="{{ text_loading }}" class="btn btn-buy">
+        </div>
+      </div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+ 
+{{ footer }}
+</div>
+<script type="text/javascript"><!--
+$('#button-add-card').bind('click', function () {
+	$.ajax({
+		url: 'index.php?route=extension/credit_card/sagepay_server_cards/addCard',
+		dataType: 'json',
+		cache: false,
+		beforeSend: function () {
+			$('#button-confirm').button('loading');
+		},
+		complete: function () {
+			$('#button-confirm').button('reset');
+		},
+		success: function (json) {
+			// if success
+			if (json['redirect']) {
+				html = '<form action="' + json['redirect'] + '" method="post" id="redirect">';
+				html += '  <input type="hidden" name="Status" value="' + json['Status'] + '" />';
+				html += '  <input type="hidden" name="StatusDetail" value="' + json['StatusDetail'] + '" />';
+				
+				html += '</form>';
+				
+				$('.breadcrumb').after(html);
+				
+				$('#redirect').submit();
+			}
+			
+			// if error
+			if (json['error']) {
+				$('.breadcrumb').after('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + '</div>');
+			}
+		}
+	});
+});
+//--></script>

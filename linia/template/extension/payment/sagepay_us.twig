@@ -1,0 +1,73 @@
+<div class="pay">
+<form class="pay-form">
+  <fieldset id="payment">
+    <legend>{{ text_credit_card }}</legend>
+    <div class="form-group">
+      <label for="input-cc-owner" class="choice">{{ entry_cc_owner }}</label>
+      <div>
+        <input type="text" name="cc_owner" value="" placeholder="{{ entry_cc_owner }}" id="input-cc-owner" class="control">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="input-cc-number" class="choice">{{ entry_cc_number }}</label>
+      <div>
+        <input type="text" name="cc_number" value="" placeholder="{{ entry_cc_number }}" id="input-cc-number" class="control">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="input-cc-expire-date" class="choice">{{ entry_cc_expire_date }}</label>
+      <div>
+        <select name="cc_expire_date_month" id="input-cc-expire-date" class="control">
+          {% for month in months %}
+          <option value="{{ month.value }}">{{ month.text }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <select name="cc_expire_date_year" class="control">
+          {% for year in year_expire %}
+          <option value="{{ year.value }}">{{ year.text }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="input-cc-cvv2" class="choice">{{ entry_cc_cvv2 }}</label>
+      <div>
+        <input type="text" name="cc_cvv2" value="" placeholder="{{ entry_cc_cvv2 }}" id="input-cc-cvv2" data-loading-text="{{ text_loading }}" class="control">
+      </div>
+    </div>
+  </fieldset>
+</form>
+<div>
+  <div>
+    <input type="button" value="{{ button_confirm }}" id="button-confirm" class="btn btn-buy">
+  </div>
+</div>
+</div>
+<script type="text/javascript"><!--
+$('#button-confirm').bind('click', function() {
+	$.ajax({
+		url: 'index.php?route=extension/payment/sagepay_us/send',
+		type: 'post',
+		data: $('#payment :input'),
+		dataType: 'json',
+		cache: false,
+		beforeSend: function() {
+			$('#button-confirm').button('loading');
+		},
+		complete: function() {
+			$('#button-confirm').button('reset');
+		},
+		success: function(json) {
+			if (json['error']) {
+				alert(json['error']);
+			}
+
+			if (json['redirect']) {
+				location = json['redirect'];
+			}
+		}
+	});
+});
+//--></script>

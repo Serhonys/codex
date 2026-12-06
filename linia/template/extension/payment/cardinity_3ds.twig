@@ -1,0 +1,19 @@
+<div class="pay">
+{% if success %}
+<form id="cardinity-3ds-form" name="ThreeDForm" method="POST" action="{{ url }}" class="pay-form">
+	<input type="hidden" name="PaReq" value="{{ PaReq }}">
+	<input type="hidden" name="TermUrl" value="{{ TermUrl }}">
+	<input type="hidden" name="MD" value="{{ MD }}">
+</form>
+
+{% endif %}
+{% if redirect %}
+
+{% endif %}
+</div>
+<script type="text/javascript"><!--
+$('#cardinity-3ds-form').submit();
+//--></script>
+<script type="text/javascript"><!--
+location = '{{ redirect }}';
+//--></script>

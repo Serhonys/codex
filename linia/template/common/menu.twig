@@ -1,0 +1,20 @@
+{% if categories %}
+<nav class="catnav" aria-label="{{ text_category }}">
+  <button type="button" class="catnav-toggle" aria-expanded="false" aria-controls="catnav-list">{{ text_category }}</button>
+  <ul id="catnav-list" class="catnav-list">
+    {% for category in categories %}
+    <li>
+      <a href="{{ category.href }}">{{ category.name }}</a>
+      {% if category.children %}
+      <ul>
+        {% for child in category.children %}
+        <li><a href="{{ child.href }}">{{ child.name }}</a></li>
+        {% endfor %}
+        <li><a class="cat-see" href="{{ category.href }}">{{ text_all }} {{ category.name }}</a></li>
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}

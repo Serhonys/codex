@@ -1,0 +1,12 @@
+<section class="module">
+<h2 class="module-title">{{ heading_title }}</h2>
+{% for filter_group in filter_groups %}
+<div class="module-body" id="filter-group{{ filter_group.filter_group_id }}">
+  <h3>{{ filter_group.name }}</h3>
+  {% for filter in filter_group.filter %}
+  <label class="choice"><input type="checkbox" name="filter[]" value="{{ filter.filter_id }}"{% if filter.filter_id in filter_category %} checked{% endif %}>{{ filter.name }}</label>
+  {% endfor %}
+</div>
+{% endfor %}
+<div class="module-body"><button type="button" id="button-filter" class="btn btn-buy" data-action="{{ action }}">{{ button_filter }}</button></div>
+</section>

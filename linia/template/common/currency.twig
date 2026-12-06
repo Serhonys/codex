@@ -1,0 +1,13 @@
+{% if currencies|length > 1 %}
+<form id="form-currency" class="switchers" action="{{ action }}" method="post">
+  <label>{{ text_currency }}
+    <select name="code" aria-label="{{ text_currency }}">
+      {% for currency in currencies %}
+      <option value="{{ currency.code }}"{% if currency.code == code %} selected{% endif %}>{{ currency.symbol_left }} {{ currency.title }} {{ currency.symbol_right }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <input type="hidden" name="redirect" value="{{ redirect }}">
+  <button class="btn" type="submit">{{ text_currency }}</button>
+</form>
+{% endif %}

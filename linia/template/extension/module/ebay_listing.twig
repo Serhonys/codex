@@ -1,0 +1,7 @@
+<section class="module"><h2 class="module-title">{{ heading_title }}</h2>
+<ul class="products">{% for product in products %}
+<li class="card"><a class="card-media" href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}"></a>
+<div class="card-body"><h3><a href="{{ product.href }}">{{ product.name }}</a></h3><p class="price">{{ product.price }}</p></div></li>
+{% endfor %}</ul>
+{% if tracking_pixel %}<img src="{{ tracking_pixel }}" alt="" width="1" height="1">{% endif %}
+</section>

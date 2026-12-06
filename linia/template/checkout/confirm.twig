@@ -1,0 +1,26 @@
+{% if not redirect %}
+<table class="data">
+  <thead><tr><th>{{ column_name }}</th><th>{{ column_model }}</th><th>{{ column_quantity }}</th><th>{{ column_price }}</th><th>{{ column_total }}</th></tr></thead>
+  <tbody>
+    {% for product in products %}
+    <tr>
+      <td><a href="{{ product.href }}">{{ product.name }}</a>
+        {% for option in product.option %}<br><small>{{ option.name }}: {{ option.value }}</small>{% endfor %}
+        {% if product.recurring %}<br><small>{{ text_recurring_item }} {{ product.recurring }}</small>{% endif %}
+      </td>
+      <td>{{ product.model }}</td>
+      <td>{{ product.quantity }}</td>
+      <td>{{ product.price }}</td>
+      <td>{{ product.total }}</td>
+    </tr>
+    {% endfor %}
+    {% for voucher in vouchers %}
+    <tr><td>{{ voucher.description }}</td><td></td><td>1</td><td>{{ voucher.amount }}</td><td>{{ voucher.amount }}</td></tr>
+    {% endfor %}
+  </tbody>
+  <tfoot>{% for total in totals %}<tr><td colspan="4" class="num">{{ total.title }}</td><td>{{ total.text }}</td></tr>{% endfor %}</tfoot>
+</table>
+{{ payment }}
+{% else %}
+<script>location = {{ redirect|json_encode|raw }};</script>
+{% endif %}

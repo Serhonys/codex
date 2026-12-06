@@ -1,0 +1,8 @@
+{% if reviews %}
+{% for review in reviews %}
+<article><h3>{{ review.author }}</h3><p class="help">{{ review.date_added }}</p><p>{{ review.text }}</p></article>
+{% endfor %}
+<div class="pager">{{ pagination }}</div>
+{% else %}
+<p>{{ text_no_reviews }}</p>
+{% endif %}

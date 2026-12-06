@@ -1,0 +1,60 @@
+{{ header }}
+<main id="account-return" class="page">
+<nav class="crumbs" aria-label="{{ (breadcrumbs|first).text|default('') }}"><ol>
+{% for breadcrumb in breadcrumbs %}
+<li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+{% endfor %}
+</ol></nav>
+<div class="layout">
+{{ column_left }}
+<div id="content" class="content">
+{{ content_top }}
+{% if error_warning %}
+<div class="alert alert-error" role="alert">{{ error_warning }}<button type="button" class="alert-close" data-dismiss="alert">×</button></div>
+{% endif %}
+
+<h1>{{ heading_title }}</h1>
+<p>{{ text_description }}</p>
+<form class="form" action="{{ action }}" method="post" enctype="multipart/form-data">
+  <fieldset>
+    <legend>{{ text_order }}</legend>
+    <label class="field is-required"><span>{{ entry_firstname }}</span><input id="input-firstname" name="firstname" value="{{ firstname }}">{% if error_firstname %}<span class="note-error">{{ error_firstname }}</span>{% endif %}</label>
+    <label class="field is-required"><span>{{ entry_lastname }}</span><input id="input-lastname" name="lastname" value="{{ lastname }}">{% if error_lastname %}<span class="note-error">{{ error_lastname }}</span>{% endif %}</label>
+    <label class="field is-required"><span>{{ entry_email }}</span><input id="input-email" type="email" name="email" value="{{ email }}">{% if error_email %}<span class="note-error">{{ error_email }}</span>{% endif %}</label>
+    <label class="field is-required"><span>{{ entry_telephone }}</span><input id="input-telephone" name="telephone" value="{{ telephone }}">{% if error_telephone %}<span class="note-error">{{ error_telephone }}</span>{% endif %}</label>
+    <label class="field is-required"><span>{{ entry_order_id }}</span><input id="input-order-id" name="order_id" value="{{ order_id }}">{% if error_order_id %}<span class="note-error">{{ error_order_id }}</span>{% endif %}</label>
+    <label class="field"><span>{{ entry_date_ordered }}</span><input id="input-date-ordered" name="date_ordered" value="{{ date_ordered }}"></label>
+  </fieldset>
+  <fieldset>
+    <legend>{{ text_product }}</legend>
+    <label class="field is-required"><span>{{ entry_product }}</span><input id="input-product" name="product" value="{{ product }}"><input type="hidden" name="product_id" value="{{ product_id }}">{% if error_product %}<span class="note-error">{{ error_product }}</span>{% endif %}</label>
+    <label class="field is-required"><span>{{ entry_model }}</span><input id="input-model" name="model" value="{{ model }}">{% if error_model %}<span class="note-error">{{ error_model }}</span>{% endif %}</label>
+    <label class="field"><span>{{ entry_quantity }}</span><input id="input-quantity" name="quantity" value="{{ quantity }}"></label>
+    <fieldset><legend>{{ entry_reason }}</legend>
+      {% for return_reason in return_reasons %}
+      <label class="choice"><input type="radio" name="return_reason_id" value="{{ return_reason.return_reason_id }}"{% if return_reason.return_reason_id == return_reason_id %} checked{% endif %}>{{ return_reason.name }}</label>
+      {% endfor %}
+      {% if error_reason %}<span class="note-error">{{ error_reason }}</span>{% endif %}
+    </fieldset>
+    <fieldset><legend>{{ entry_opened }}</legend>
+      <label class="choice"><input type="radio" name="opened" value="1"{% if opened %} checked{% endif %}>{{ text_yes }}</label>
+      <label class="choice"><input type="radio" name="opened" value="0"{% if not opened %} checked{% endif %}>{{ text_no }}</label>
+    </fieldset>
+    <label class="field"><span>{{ entry_fault_detail }}</span><textarea id="input-comment" name="comment">{{ comment }}</textarea></label>
+  </fieldset>
+  {{ captcha }}
+  {% if text_agree %}
+<label class="choice">{{ text_agree }}
+  <input type="checkbox" name="agree" value="1"{% if agree %} checked{% endif %}>
+</label>
+{% endif %}
+
+  <p class="actions"><a class="btn" href="{{ back }}">{{ button_back }}</a><button class="btn btn-buy" type="submit">{{ button_submit }}</button></p>
+</form>
+
+{{ content_bottom }}
+</div>
+{{ column_right }}
+</div>
+</main>
+{{ footer }}

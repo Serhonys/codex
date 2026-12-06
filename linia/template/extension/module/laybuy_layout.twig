@@ -1,0 +1,25 @@
+<section class="module">
+<h2 class="module-title">{{ heading_title }}</h2>
+<div class="module-body">
+  <h3>{{ text_reference_info }}</h3>
+  <ul class="facts">
+    <li>{{ text_laybuy_ref_no }} {{ transaction.laybuy_ref_no }}</li>
+    <li>{{ text_paypal_profile_id }} {{ transaction.paypal_profile_id }}</li>
+  </ul>
+  <h3>{{ text_payment_plan }}</h3>
+  <ul class="facts">
+    <li>{{ text_status }} {{ transaction.status }}</li>
+    <li>{{ text_downpayment_percent }} {{ transaction.downpayment }}%</li>
+    <li>{{ text_payment_amounts }} {{ transaction.payment_amounts }}</li>
+    <li>{{ text_first_payment_due }} {{ transaction.first_payment_due }}</li>
+    <li>{{ text_amount }} {{ transaction.amount }}</li>
+    <li>{{ text_downpayment_amount }} {{ transaction.downpayment_amount }}</li>
+    <li>{{ text_months }} {{ transaction.months }}</li>
+    <li>{{ text_last_payment_due }} {{ transaction.last_payment_due }}</li>
+  </ul>
+  <table class="data"><thead><tr><th>{{ column_instalment }}</th><th>{{ column_amount }}</th><th>{{ column_date }}</th><th>{{ column_pp_trans_id }}</th><th>{{ column_status }}</th></tr></thead>
+  <tbody>{% for report in transaction.report %}
+  <tr><td>{% if report.instalment == '0' %}{{ text_downpayment }}{% else %}{{ text_month }} {{ report.instalment }}{% endif %}</td>
+  <td>{{ report.amount }}</td><td>{{ report.date }}</td><td>{{ report.pp_trans_id }}</td><td>{{ report.status }}</td></tr>
+  {% endfor %}</tbody></table>
+</div></section>

@@ -1,0 +1,46 @@
+<div class="pay">
+<form action="{{ action }}" method="POST" id="globalpay_form_redirect" class="pay-form">
+  <input type=hidden name="MERCHANT_ID" value="{{ merchant_id }}" class="control">
+  <input type=hidden name="ORDER_ID" value="{{ order_id }}" class="control">
+  <input type=hidden name="CURRENCY" value="{{ currency }}"  class="control">
+  <input type=hidden name="AMOUNT" value="{{ amount }}"  class="control">
+  <input type=hidden name="TIMESTAMP" value="{{ timestamp }}" class="control">
+  <input type=hidden name="SHA1HASH" value="{{ hash }}" class="control">
+  <input type=hidden name="AUTO_SETTLE_FLAG" value="{{ settle }}" class="control">
+  <input type=hidden name="RETURN_TSS" value="{{ tss }}" class="control">
+  <input type=hidden name="BILLING_CODE" value="{{ billing_code }}" class="control">
+  <input type=hidden name="BILLING_CO" value="{{ payment_country }}" class="control">
+  <input type=hidden name="SHIPPING_CODE" value="{{ shipping_code }}" class="control">
+  <input type=hidden name="SHIPPING_CO" value="{{ shipping_country }}" class="control">
+  <input type=hidden name="MERCHANT_RESPONSE_URL" value="{{ response_url }}" class="control">
+  <input type=hidden name="COMMENT1" value="OpenCart" class="control">
+  {% if card_select == true %}
+  <fieldset id="payment">
+    <div class="form-group">
+      <label for="input-cc-type" class="choice"><span title="{{ help_select_card }}">{{ entry_cc_type }}</span></label>
+      <div>
+        <select name="ACCOUNT" id="input-cc-type" class="control">
+          
+         {% for card in cards %}
+          
+          <option value="{{ card.account }}">{{ card.type }}</option>
+          
+          {% endfor %}
+        
+        </select>
+      </div>
+    </div>
+  </fieldset>
+  {% endif %}
+</form>
+<div>
+  <div>
+    <input type="button" value="{{ button_confirm }}" id="button-confirm" class="btn btn-buy">
+  </div>
+</div>
+</div>
+<script type="text/javascript"><!--
+$('#button-confirm').bind('click', function() {
+	$('#globalpay_form_redirect').submit();
+});
+//--></script>

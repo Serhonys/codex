@@ -1,0 +1,161 @@
+<div class="pay">
+{% if error_warning %}
+<div>{{ error_warning }}</div>
+{% endif %}
+<p><img src="https://cdn.klarna.com/public/images/{{ iso_code_2 }}/badges/v1/account/{{ iso_code_2 }}_account_badge_std_blue.png?width=150&eid={{ merchant }}"></p>
+<form id="payment" class="pay-form">
+  <fieldset>
+    <legend>{{ text_payment_option }}</legend>
+    {% for payment_option in payment_options %}
+    <div>
+      <label class="choice"> {% if not code %}
+        {% set code = payment_option.code %}
+        <input type="radio" name="code" value="{{ payment_option.code }}" checked="checked">
+        {% else %}
+        <input type="radio" name="code" value="{{ payment_option.code }}">
+        {% endif %}
+        {% if iso_code_3 == 'NLD' %} <img src="catalog/view/theme/default/image/klarna_nld_banner.png"> {% endif %}
+        {{ payment_option.title }}</label>
+    </div>
+    {% endfor %}
+  </fieldset>
+  
+  <fieldset>
+    <legend>{{ text_additional }}</legend>
+    {% if not company %}
+    {% if iso_code_3 == 'DEU' or iso_code_3 == 'NLD' %}
+    <div class="form-group">
+      <label for="input-dob" class="choice">{{ entry_dob }}</label>
+      <div>
+        <select name="pno_day" id="input-dob" class="control">
+          <option value="">{{ text_day }}</option>
+          
+         {% for day in days %}
+          
+          <option value="{{ day.value }}">{{ day.text }}</option>
+          
+          {% endfor %}
+        
+        </select>
+      </div>
+      <div>
+        <select name="pno_month" class="control">
+          <option value="">{{ text_month }}</option>
+          
+         {% for month in months %}
+          
+          <option value="{{ month.value }}">{{ month.text }}</option>
+          
+          {% endfor %}
+        
+        </select>
+      </div>
+      <div>
+        <select name="pno_year" class="control">
+          <option value="">{{ text_year }}</option>
+          
+         {% for year in years %}
+          
+          <option value="{{ year.value }}">{{ year.text }}</option>
+          
+          {% endfor %}
+        
+        </select>
+      </div>
+    </div>
+    {% else %}
+    <div class="form-group">
+      <label for="input-pno" class="choice">{{ entry_pno }}</label>
+      <div>
+        <input type="text" name="pno" value="" id="input-pno" class="control">
+      </div>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="form-group">
+      <label for="input-company" class="choice">{{ entry_company }}</label>
+      <div>
+        <input type="text" name="pno" value="" id="input-company" class="control">
+      </div>
+    </div>
+    {% endif %}
+    {% if iso_code_3 == 'DEU' or iso_code_3 == 'NLD' %}
+    <div class="form-group">
+      <label class="choice">{{ entry_gender }}</label>
+      <div>
+        <label class="choice">
+          <input type="radio" name="gender" value="1">
+          {{ text_male }}</label>
+        <label class="choice">
+          <input type="radio" name="gender" value="0">
+          {{ text_female }}</label>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="input-street" class="choice">{{ entry_street }}</label>
+      <div>
+        <input type="text" name="street" value="{{ street }}" id="input-street" class="control">
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="input-house-no" class="choice">{{ entry_house_no }}</label>
+      <div>
+        <input type="text" name="house_no" value="{{ street_number }}" id="input-house-no" class="control">
+      </div>
+    </div>
+    {% endif %}
+    {% if iso_code_3 == 'NLD' %}
+    <div class="form-group">
+      <label for="input-house-ext" class="choice">{{ entry_house_ext }}</label>
+      <div>
+        <input type="text" name="house_ext" value="{{ street_extension }}" id="input-house-ext" class="control">
+      </div>
+    </div>
+    {% endif %}
+    <div class="form-group">
+      <label for="input-phone-no" class="choice">{{ entry_phone_no }}</label>
+      <div>
+        <input type="text" name="phone_no" value="{{ phone_number }}" id="input-phone-no" class="control">
+      </div>
+    </div>
+    {% if iso_code_3 == 'DEU' %}
+    <div>
+      <input type="checkbox" name="deu_terms" value="1">
+      {{ text_terms_description }}</div>
+    {% endif %}
+  </fieldset>
+</form>
+<div>
+  <div>
+    <input type="button" value="{{ button_confirm }}" id="button-confirm" data-loading-text="{{ text_loading }}" class="btn btn-buy">
+  </div>
+</div>
+</div>
+<script type="text/javascript"><!--
+$('#button-confirm').on('click', function() {
+	$.ajax({
+		url: 'index.php?route=extension/payment/klarna_account/send',
+		type: 'post',
+		data: $('#payment input[type=\'text\'], #payment input[type=\'checkbox\']:checked, #payment input[type=\'radio\']:checked, #payment select'),
+		dataType: 'json',
+		cache: false,
+		beforeSend: function() {
+			$('#button-confirm').button('loading');
+		},
+		complete: function() {
+			$('#button-confirm').button('reset');
+		},
+		success: function(json) {
+			$('.alert-dismissible').remove();
+
+			if (json['error']) {
+				$('#payment').before('<div class="alert alert-danger alert-dismissible">' + json['error'] + '</div>');
+			}
+
+			if (json['redirect']) {
+				location = json['redirect'];
+			}
+		}
+	});
+});
+//--></script>

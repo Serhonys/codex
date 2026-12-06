@@ -1,0 +1,4 @@
+<section class="module"><h2 class="module-title">{{ heading_title }}</h2>
+<div class="module-body"><p>{{ text_store }}</p>
+{% for store in stores %}<a href="{{ store.url }}"{% if store.store_id == store_id %} aria-current="page"{% endif %}>{{ store.name }}</a>{% endfor %}
+</div></section>
